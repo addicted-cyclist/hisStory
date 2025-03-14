@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<div class="container">
+  <h1>Posts</h1>
+
+  <div id="posts">
+    <%= render @posts %>
+  </div>
+
+  <% if @posts.next_page %>
+    <div class="load-more-container">
+      <button id="load-more" data-page="<%= @posts.next_page %>">Загрузить ещё</button>
+    </div>
+  <% end %>
+
+  <%= link_to "New post", new_post_path, class: "button" %>
+</div>
