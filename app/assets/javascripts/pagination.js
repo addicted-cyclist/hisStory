@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const loadMoreButton = document.querySelector("#load-more");
+  const loadMoreButton = document.querySelector(".load-more__button");
   if (!loadMoreButton) return;
 
   loadMoreButton.addEventListener("click", function () {
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
       })
       .then((data) => {
         if (data.posts) {
-          document.querySelector("#posts").insertAdjacentHTML("beforeend", data.posts);
+          document.querySelector(".posts-list__items").insertAdjacentHTML("beforeend", data.posts);
           this.setAttribute("data-page", data.next_page);
         }
         if (!data.has_next_page) {

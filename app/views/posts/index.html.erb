@@ -2,18 +2,18 @@
 
 <% content_for :title, "Posts" %>
 
-<div class="container">
+<div class="posts-list">
   <h1>Posts</h1>
 
-  <div id="posts">
+  <div class="posts-list__items">
     <%= render @posts %>
   </div>
 
   <% if @has_next_page %>
-    <div class="load-more-container">
-      <button id="load-more" data-page="<%= @posts.next_page %>">Загрузить ещё</button>
+    <div class="load-more">
+      <button class="load-more__button" data-page="<%= @posts.next_page %>">Загрузить ещё</button>
     </div>
   <% end %>
 
-  <%= link_to "New post", new_post_path, class: "button" %>
+  <%= link_to "New post", new_post_path, class: "new-post-link" %>
 </div>
