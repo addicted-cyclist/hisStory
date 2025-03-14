@@ -4,6 +4,7 @@ class PostsController < ApplicationController
   # GET /posts or /posts.json
   def index
     @posts = Post.order(created_at: :desc).page(params[:page]).per(10)
+    @has_next_page = @posts.next_page.present?
   end
 
   # GET /posts/1 or /posts/1.json
@@ -13,7 +14,11 @@ class PostsController < ApplicationController
 
   def load_more
     @posts = Post.order(created_at: :desc).page(params[:page]).per(10)
-    render partial: "posts/post", collection: @posts
+    render json: {
+      posts: render_to_string(partial: "posts/post", collection: @posts),
+      next_page: @posts.next_page,
+      has_next_page: @posts.next_page.present?
+    }
   end
 
   # GET /posts/new

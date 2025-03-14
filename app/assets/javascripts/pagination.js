@@ -8,16 +8,19 @@ document.addEventListener("DOMContentLoaded", function () {
     fetch(`${window.location.pathname}/load_more?page=${page}`, {
       headers: { "X-Requested-With": "XMLHttpRequest" },
     })
-      .then((response) => response.text())
-      .then((html) => {
-        document.querySelector("#posts").insertAdjacentHTML("beforeend", html);
-
-        let newPage = parseInt(page) + 1;
-        this.setAttribute("data-page", newPage);
-
-        // Убираем кнопку, если больше страниц нет
-        if (!document.querySelector("#load-more")) {
-          this.remove();
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Error with ${response.url} request`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (data.posts) {
+          document.querySelector("#posts").insertAdjacentHTML("beforeend", data.posts);
+          this.setAttribute("data-page", data.next_page);
+        }
+        if (!data.has_next_page) {
+          loadMoreButton.remove();
         }
       })
       .catch((error) => console.error("Ошибка загрузки постов:", error));
