@@ -2,7 +2,7 @@
 
 <div>
   <h1> <%= @post.title %> </h1>
-  <p> <%= @post.body %> </p>
+  <p> <%= markdown(@post.body) %> </p>
 </div>
 
 <div>
