@@ -12,85 +12,10 @@
  *
  *= require_tree .
  *= require_self
+ *= require posts/index
+ *= require posts/show
  */
 
-/* Posts list block */
-.posts-list {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-/* Post block */
-.post {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  padding: 20px;
-  margin-bottom: 20px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.post:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
-
-.post__title {
-  margin-top: 0;
-  color: #2c3e50;
-}
-
-.post__content {
-  color: #666;
-  line-height: 1.6;
-}
-
-/* Load more block */
-.load-more {
-  text-align: center;
-  margin: 30px 0;
-}
-
-.load-more__button {
-  background: linear-gradient(135deg, #6e8efb, #4a6cf7);
-  border: none;
-  border-radius: 4px;
-  color: white;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  margin: 20px auto;
-  display: block;
-}
-
-.load-more__button:hover {
-  background: linear-gradient(135deg, #4a6cf7, #6e8efb);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
-
-/* New post link block */
-.new-post-link {
-  position: absolute;
-  top: 36px;
-  right: 310px;
-  display: inline-block;
-  margin: 20px 0;
-  text-decoration: none;
-  background: linear-gradient(135deg, #6e8efb, #4a6cf7);
-  border: none;
-  border-radius: 4px;
-  color: white;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.new-post-link:hover {
-  background: linear-gradient(135deg, #4a6cf7, #6e8efb);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-}
+ body {
+  background-color: var(--yellow-paper);
+ }
