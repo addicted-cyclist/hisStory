@@ -1,13 +1,18 @@
 <p style="color: green"><%= notice %></p>
 
-<div>
-  <h1> <%= @post.title %> </h1>
-  <p> <%= @post.body %> </p>
+<div class="post">
+  <h1 class="post__title">
+    <%= @post.title %>
+  </h1>
+  <div class="post__content">
+    <%= markdown(@post.body) %>
+  </div>
 </div>
 
-<div>
-  <%= link_to "Edit this post", edit_post_path(@post) %> |
-  <%= link_to "Back to posts", posts_path %>
-
-  <%= button_to "Destroy this post", @post, method: :delete %>
+<div class="navigation">
+  <div class="navigation__top-buttons">
+    <%= link_to "Редактировать статью", edit_post_path(@post), class: "navigation__edit" %>
+    <%= link_to "Вернуться к статьям", posts_path, class: "navigation__posts-back" %>
+  </div>
+  <%= button_to "Удалить", @post, method: :delete, class: "navigation__destroy-post" %>
 </div>
